@@ -2,11 +2,10 @@
 $pageTitle = $pageTitle ?? 'MarathonHub Beta';
 $currentPage = basename($_SERVER['PHP_SELF']);
 $navLinks = [
+    ['href' => 'donor_search.php', 'label' => 'Fundraiser Search'],
     ['href' => 'index.php', 'label' => 'Home'],
-    ['href' => 'exec_dashboard.php', 'label' => 'Exec'],
-    ['href' => 'member_dashboard.php', 'label' => 'Member'],
-    ['href' => 'committee_dashboard.php', 'label' => 'Committee'],
-    ['href' => 'donor_search.php', 'label' => 'Donor'],
+    ['href' => '#', 'label' => 'Our Cause'],
+    ['href' => '#', 'label' => 'Contact Us'],
 ];
 ?>
 <!DOCTYPE html>
@@ -26,13 +25,16 @@ $navLinks = [
             <div class="logo-subtitle">Beta Version</div>
         </div>
     </div>
-    <nav class="nav">
-        <?php foreach ($navLinks as $link): ?>
-            <?php $isActive = $currentPage === $link['href']; ?>
-            <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $link['href']; ?>">
-                <?php echo $link['label']; ?>
-            </a>
-        <?php endforeach; ?>
-    </nav>
+    <div class="nav-area">
+        <nav class="nav">
+            <?php foreach ($navLinks as $link): ?>
+                <?php $isActive = $currentPage === $link['href']; ?>
+                <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $link['href']; ?>">
+                    <?php echo $link['label']; ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+        <div class="profile-icon" aria-label="Profile"></div>
+    </div>
 </header>
 <main class="content">
