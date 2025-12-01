@@ -1,32 +1,33 @@
-<?php 
-$member = $_GET['member'] ?? 'john-smith';
-$pageTitle = "Donate to " . ucwords(str_replace('-', ' ', $member));
-include "header.php"; 
+<?php include 'header.php'; ?>
+<link rel="stylesheet" href="styles.css">
+<?php
+$participantName = isset($_GET['participant']) ? htmlspecialchars($_GET['participant'], ENT_QUOTES) : 'Jane Smith';
 ?>
-<h2>Donate to Member</h2>
-<p class="lede">Complete your secure donation below. Card processing will be wired in a later milestone.</p>
 
-<div class="card">
-    <form method="POST" action="donor_confirm.php" autocomplete="on">
-        <input type="hidden" name="member" value="<?php echo htmlspecialchars($member, ENT_QUOTES); ?>">
+<div class="centered-page">
+    <div class="card narrow-card">
+        <h1>Donate to <?php echo $participantName; ?></h1>
+        <h2>Enter your donation details below.</h2>
+        <form action="donor_confirm.php" method="post" class="form-stacked">
+            <input type="hidden" name="participant_name" value="<?php echo $participantName; ?>">
 
-        <label for="donor-name">Your Name (optional)</label>
-        <input id="donor-name" name="donor_name" type="text" placeholder="Jane Doe">
+            <label for="donor_name">Donor Name</label>
+            <input type="text" id="donor_name" name="donor_name" placeholder="Your full name" required>
 
-        <label for="donation-amount">Amount</label>
-        <input id="donation-amount" name="amount" type="number" min="1" step="0.01" required>
+            <label for="donor_email">Email</label>
+            <input type="email" id="donor_email" name="donor_email" placeholder="you@example.com" required>
 
-        <label for="card-number">Card Number</label>
-        <input id="card-number" name="card_number" type="text" inputmode="numeric" autocomplete="cc-number" required>
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
 
-        <label for="card-expiration">Expiration</label>
-        <input id="card-expiration" name="card_expiration" type="text" placeholder="MM/YY" autocomplete="cc-exp" required>
+            <label for="message">Optional Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Leave a note (optional)"></textarea>
 
-        <label for="card-cvv">CVV</label>
-        <input id="card-cvv" name="card_cvv" type="text" inputmode="numeric" autocomplete="cc-csc" required>
-
-        <button type="submit">Donate Now</button>
-    </form>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Submit Donation</button>
+            </div>
+        </form>
+    </div>
 </div>
 
-<?php include "footer.php"; ?>
+<?php include 'footer.php'; ?>
